@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduBridge Nepal - From Learning to Career</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; background:#f4f6f8; color:#222; line-height:1.5; }
+
+  /* Top bar like govt/university sites */
+  .topbar { background:#0b3d91; color:#fff; padding:6px 0; font-size:13px; }
+  .topbar .container { display:flex; justify-content:space-between; }
+
+  header { background:#fff; border-bottom:3px solid #0b3d91; }
+  .header-inner { max-width:1100px; margin:0 auto; padding:14px 16px; display:flex; align-items:center; justify-content:space-between; }
+  .logo { display:flex; align-items:center; gap:10px; }
+  .logo-box { width:44px; height:44px; background:#0b3d91; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:18px; border-radius:4px; }
+  .logo h1 { font-size:20px; color:#0b3d91; }
+  .logo p { font-size:12px; color:#555; }
+
+  nav { background:#0b3d91; }
+  nav ul { max-width:1100px; margin:0 auto; display:flex; list-style:none; flex-wrap:wrap; }
+  nav ul li a { display:block; color:#fff; padding:10px 16px; text-decoration:none; font-size:14px; }
+  nav ul li a:hover, nav ul li a.active { background:#08296b; }
+
+  .container { max-width:1100px; margin:0 auto; padding:0 16px; }
+
+  /* Hero */
+  .hero { background:#e8edf7; padding:40px 0; border-bottom:1px solid #ccd6ea; }
+  .hero h2 { font-size:26px; color:#0b3d91; margin-bottom:8px; }
+  .hero p { font-size:15px; color:#444; max-width:700px; }
+  .hero .tag { display:inline-block; background:#0b3d91; color:#fff; padding:3px 10px; font-size:12px; border-radius:3px; margin-bottom:10px; }
+
+  /* Section styling */
+  section { padding:30px 0; }
+  section h3 { color:#0b3d91; border-bottom:2px solid #0b3d91; padding-bottom:6px; margin-bottom:16px; font-size:20px; }
+  section.alt { background:#fff; border-top:1px solid #e0e0e0; border-bottom:1px solid #e0e0e0; }
+
+  /* Notice/grid boxes */
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px,1fr)); gap:16px; }
+  .box { background:#fff; border:1px solid #d8dde6; border-radius:4px; padding:16px; }
+  .box h4 { color:#0b3d91; margin-bottom:6px; font-size:15px; }
+  .box p { font-size:13px; color:#555; }
+  .box .meta { font-size:12px; color:#888; margin-top:8px; }
+
+  section.alt .box { background:#f9fafc; }
+
+  /* Forms */
+  .form-box { background:#fff; border:1px solid #d8dde6; border-radius:4px; padding:20px; max-width:600px; }
+  label { display:block; font-size:13px; font-weight:bold; margin:10px 0 4px; color:#333; }
+  input, select, textarea { width:100%; padding:8px; border:1px solid #c5c5c5; border-radius:3px; font-size:14px; }
+  button { background:#0b3d91; color:#fff; border:none; padding:10px 18px; font-size:14px; border-radius:3px; cursor:pointer; margin-top:14px; }
+  button:hover { background:#08296b; }
+
+  .result-box { margin-top:18px; background:#f0f5ff; border:1px solid #b8cbe8; border-radius:4px; padding:14px; font-size:14px; display:none; }
+  .result-box.show { display:block; }
+  table.match { width:100%; border-collapse:collapse; margin-top:10px; font-size:13px; }
+  table.match th, table.match td { border:1px solid #ccd6ea; padding:6px 8px; text-align:left; }
+  table.match th { background:#0b3d91; color:#fff; }
+
+  /* Resource table */
+  table.res { width:100%; border-collapse:collapse; font-size:13px; }
+  table.res th, table.res td { border:1px solid #d8dde6; padding:8px; text-align:left; }
+  table.res th { background:#e8edf7; color:#0b3d91; }
+  table.res tr:nth-child(even) { background:#f9fafc; }
+  table.res a { color:#0b3d91; text-decoration:none; font-weight:bold; }
+  table.res a:hover { text-decoration:underline; }
+
+  /* Forum */
+  .post { border-bottom:1px solid #e0e0e0; padding:12px 0; }
+  .post h5 { font-size:14px; color:#0b3d91; }
+  .post .meta { font-size:12px; color:#888; }
+  .post p { font-size:13px; margin-top:4px; }
+
+  /* Chat */
+  .chat-box { background:#fff; border:1px solid #d8dde6; border-radius:4px; max-width:600px; }
+  .chat-log { height:220px; overflow-y:auto; padding:12px; border-bottom:1px solid #e0e0e0; font-size:13px; }
+  .chat-log .me { text-align:right; margin:6px 0; }
+  .chat-log .me span { background:#0b3d91; color:#fff; padding:6px 10px; border-radius:10px; display:inline-block; }
+  .chat-log .bot { margin:6px 0; }
+  .chat-log .bot span { background:#eef2f9; padding:6px 10px; border-radius:10px; display:inline-block; }
+  .chat-input { display:flex; padding:10px; gap:8px; }
+  .chat-input input { flex:1; }
+  .chat-input button { margin:0; }
+
+  /* Dashboard */
+  .stat { background:#fff; border:1px solid #d8dde6; border-radius:4px; padding:16px; text-align:center; }
+  .stat .num { font-size:26px; font-weight:bold; color:#0b3d91; }
+  .stat .label { font-size:12px; color:#666; margin-top:4px; }
+  .bar { background:#e8edf7; border-radius:4px; height:10px; overflow:hidden; margin-top:6px; }
+  .bar-fill { background:#0b3d91; height:100%; }
+
+  footer { background:#0b3d91; color:#fff; padding:24px 0; margin-top:30px; font-size:13px; }
+  footer .container { display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; }
+  footer h4 { margin-bottom:8px; font-size:14px; }
+  footer ul { list-style:none; }
+  footer ul li { margin-bottom:4px; }
+  footer a { color:#cfe0ff; text-decoration:none; font-size:13px; }
+  .bottom-line { text-align:center; border-top:1px solid #2a52a3; margin-top:16px; padding-top:10px; font-size:12px; color:#cfe0ff; }
+
+  .section-hidden { display:none; }
+  .pill { display:inline-block; background:#e8edf7; color:#0b3d91; font-size:11px; padding:2px 8px; border-radius:10px; margin-right:4px; }
+
+  /* New: clickable resource box + external resource links */
+  .box.clickable { cursor:pointer; transition:box-shadow .15s ease, border-color .15s ease; }
+  .box.clickable:hover { border-color:#0b3d91; box-shadow:0 2px 8px rgba(11,61,145,0.12); }
+  .box.clickable h4::after { content:" \25BE"; font-size:11px; color:#0b3d91; }
+  .box.clickable.open h4::after { content:" \25B4"; }
+  .res-detail { display:none; margin-top:10px; border-top:1px dashed #ccd6ea; padding-top:8px; }
+  .res-detail.show { display:block; }
+  .res-detail ul { padding-left:18px; }
+  .res-detail li { font-size:13px; margin-bottom:5px; }
+  .res-detail a { color:#0b3d91; text-decoration:underline; }
+  .ext-link { display:inline-block; margin-top:8px; font-size:12px; color:#0b3d91; text-decoration:none; font-weight:bold; }
+  .ext-link:hover { text-decoration:underline; }
+
+  /* Premium */
+  .badge-premium { display:inline-block; background:#f4b400; color:#5a4200; font-size:11px; font-weight:bold; padding:2px 8px; border-radius:10px; margin-left:6px; vertical-align:middle; }
+  .box.premium { border:1px solid #f4b400; background:#fffaf0; }
+  .upgrade-btn { background:#f4b400; color:#5a4200; }
+  .upgrade-btn:hover { background:#dca300; }
+
+  /* Mock test */
+  .mock-q { margin-bottom:14px; }
+  .mock-q p.qtext { font-size:13px; font-weight:bold; margin-bottom:6px; }
+  .mock-q label { display:block; font-weight:normal; font-size:13px; margin:0 0 4px; cursor:pointer; }
+  .mock-q input[type="radio"] { width:auto; display:inline-block; margin-right:6px; }
+  #mockResult { font-size:14px; font-weight:bold; margin-top:10px; }
+
+  /* Login */
+  .login-tabs { display:flex; gap:8px; margin-bottom:14px; }
+  .login-tab { flex:1; text-align:center; padding:10px; border:1px solid #d8dde6; border-radius:4px; cursor:pointer; background:#fff; font-size:14px; font-weight:bold; color:#0b3d91; }
+  .login-tab.active { background:#0b3d91; color:#fff; }
+  .login-form { display:none; }
+  .login-form.active { display:block; }
+
+  /* Rotating ad banner */
+  .ad-banner { position:fixed; bottom:0; left:0; right:0; background:#fff7d6; border-top:2px solid #f4b400; padding:8px 16px; font-size:13px; text-align:center; z-index:999; }
+  .ad-banner .ad-tag { background:#f4b400; color:#5a4200; font-size:10px; font-weight:bold; padding:1px 6px; border-radius:3px; margin-right:8px; }
+  .ad-banner a { color:#0b3d91; font-weight:bold; text-decoration:none; }
+  .ad-banner a:hover { text-decoration:underline; }
+  body { padding-bottom:42px; }
+
+  /* Modal popups (notices, login gate) */
+  .modal-overlay { position:fixed; inset:0; background:rgba(11,30,70,0.55); display:flex; align-items:center; justify-content:center; z-index:1100; padding:16px; }
+  .modal-overlay.hidden { display:none; }
+  .modal-box { background:#fff; border-radius:6px; max-width:420px; width:100%; padding:20px; position:relative; border-top:4px solid #0b3d91; }
+  .modal-box h4 { color:#0b3d91; margin-bottom:8px; font-size:16px; }
+  .modal-box p { font-size:13px; color:#444; }
+  .modal-close { position:absolute; top:8px; right:10px; cursor:pointer; font-size:20px; color:#888; background:none; border:none; line-height:1; }
+  .modal-actions { display:flex; gap:8px; margin-top:14px; }
+  .modal-actions button { margin-top:0; }
+  .modal-actions .secondary { background:#e8edf7; color:#0b3d91; }
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="container"><span>Government of Nepal | Ministry of Education, Science &amp; Technology (Reference Project)</span><span>edubridge.np (demo)</span></div></div>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-box">EB</div>
+      <div>
+        <h1>EduBridge Nepal</h1>
+        <p>From Learning to Career</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#home" class="navlink active" data-target="home">Home</a></li>
+    <li class="student-only"><a href="#roadmap" class="navlink" data-target="roadmap">Career Roadmap</a></li>
+    <li><a href="#learning" class="navlink" data-target="learning">Learning Hub</a></li>
+    <li class="student-only"><a href="#skills" class="navlink" data-target="skills">Skill Courses</a></li>
+    <li><a href="#opportunities" class="navlink" data-target="opportunities">Scholarships &amp; Opportunities</a></li>
+    <li><a href="#abroad" class="navlink" data-target="abroad">Study Abroad</a></li>
+    <li><a href="#college" class="navlink" data-target="college">College Finder</a></li>
+    <li><a href="#projects" class="navlink" data-target="projects">Project Marketplace</a></li>
+    <li><a href="#assistant" class="navlink" data-target="assistant">AI Study Assistant</a></li>
+    <li><a href="#premium" class="navlink" data-target="premium">Premium</a></li>
+    <li><a href="#dashboard" class="navlink" data-target="dashboard">My Dashboard</a></li>
+    <li><a href="#forum" class="navlink" data-target="forum">Forum</a></li>
+    <li><a href="#login" class="navlink" data-target="login">Login</a></li>
+  </ul>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="page">
+  <div class="hero">
+    <div class="container">
+      <span class="tag">A project for Nepali students</span>
+      <h2>One platform for learning, skills, career guidance and opportunities</h2>
+      <p>EduBridge Nepal connects students from Grade 9 to Bachelor's level with organized notes, skill-based courses, scholarship updates, project collaboration and AI-powered career guidance — all in one place, built especially to support students outside Kathmandu Valley.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+      <h3>The Problem</h3>
+      <div class="grid">
+        <div class="box"><h4>Theory-heavy education</h4><p>Most learning is exam-focused, leaving students without practical, job-ready skills.</p></div>
+        <div class="box"><h4>No career direction</h4><p>Students don't know which subjects, degrees or skills lead to which careers.</p></div>
+        <div class="box"><h4>Scattered resources</h4><p>Notes, videos and past papers are spread across YouTube, coaching centres and random sites.</p></div>
+        <div class="box"><h4>Rural access gap</h4><p>Students outside cities often have no access to mentors, coaching or career counselling.</p></div>
+        <div class="box"><h4>Missed opportunities</h4><p>Scholarships, olympiads, hackathons and internships go unnoticed due to lack of information.</p></div>
+        <div class="box"><h4>Education–job gap</h4><p>Graduates leave university without the practical skills employers actually look for.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container">
+      <h3>What EduBridge Nepal Offers</h3>
+      <div class="grid">
+        <div class="box"><h4>1. AI Career Roadmap</h4><p>Enter your class, interests and skills to get a step-by-step roadmap from +2 to career.</p></div>
+        <div class="box"><h4>2. Smart Learning Hub</h4><p>Notes, video lectures, NEB past papers and practice questions organized by grade and stream.</p></div>
+        <div class="box"><h4>3. Skill-Based Learning</h4><p>Free and paid courses on programming, design, AI, digital marketing and communication.</p></div>
+        <div class="box"><h4>4. Scholarship Finder</h4><p>Regularly updated list of scholarships, olympiads, internships and competitions.</p></div>
+        <div class="box"><h4>5. Project Marketplace</h4><p>Find teammates, post projects, and build a real portfolio before you graduate.</p></div>
+        <div class="box"><h4>6. AI Study Assistant</h4><p>A chatbot to explain concepts, generate quizzes and build study plans.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h3>Latest Notices</h3>
+      <table class="res">
+        <tr><th>Date</th><th>Notice</th><th>Category</th></tr>
+        <tr><td>2082-02-28</td><td>NEB Class 12 routine published for Province 1, 2 and Bagmati</td><td>Exams</td></tr>
+        <tr><td>2082-02-25</td><td>Government of Nepal merit scholarship form opens for rural students</td><td>Scholarship</td></tr>
+        <tr><td>2082-02-20</td><td>National Robotics Hackathon 2082 - team registration open</td><td>Competition</td></tr>
+        <tr><td>2082-02-15</td><td>CTEVT diploma entrance preparation materials added to Learning Hub</td><td>Learning Hub</td></tr>
+      </table>
+    </div>
+  </section>
+</div>
+
+<!-- CAREER ROADMAP -->
+<div id="roadmap" class="page section-hidden">
+  <section>
+    <div class="container">
+      <h3>AI Career Roadmap &amp; Future Predictor</h3>
+      <p style="margin-bottom:14px;font-size:14px;color:#555;">Fill in your details below. The system will suggest matching careers with a match score, and generate a roadmap from your current level to your goal.</p>
+
+      <div class="form-box">
+        <label>Current Level</label>
+        <select id="r_level">
+          <option>Class 9-10</option>
+          <option>Class 11-12 (+2)</option>
+          <option>Bachelor's Level</option>
+        </select>
+
+        <label>Stream / Faculty</label>
+        <select id="r_stream">
+          <option>Science</option>
+          <option>Management</option>
+          <option>Humanities</option>
+          <option>CTEVT / Technical</option>
+        </select>
+
+        <label>Area of Interest</label>
+        <select id="r_interest">
+          <option value="ai">Computers, AI &amp; Programming</option>
+          <option value="health">Health &amp; Medicine</option>
+          <option value="business">Business &amp; Finance</option>
+          <option value="design">Design &amp; Creativity</option>
+          <option value="engineering">Engineering &amp; Construction</option>
+        </select>
+
+        <label>Skills you already have (optional)</label>
+        <input type="text" id="r_skills" placeholder="e.g. basic computer, Excel, drawing, English">
+
+        <button onclick="generateRoadmap()">Generate Roadmap</button>
+      </div>
+
+      <div class="result-box" id="roadmapResult"></div>
+    </div>
+  </section>
+</div>
+
+<!-- LEARNING HUB -->
+<div id="learning" class="page section-hidden">
+  <section>
+    <div class="container">
+      <h3>Smart Learning Hub</h3>
+      <p style="margin-bottom:10px;font-size:14px;color:#555;">All notes, video lectures, past papers and practice sets organized by level. Click "Class 11 - 12 (+2 Science)" to see sample resources with direct links, or use the "Browse" link on any other card to open external study material.</p>
+
+      <div class="grid">
+        <div class="box">
+          <h4>Class 9 - 10 (SEE)</h4>
+          <p><span class="pill">Notes</span><span class="pill">Videos</span><span class="pill">Past Papers</span></p>
+          <p style="margin-top:8px;">Science, Mathematics, English, Social Studies, Optional Maths - chapter-wise notes and SEE model questions.</p>
+          <a class="ext-link" href="https://www.kullabs.com/classes/subjects/units/notes" target="_blank" rel="noopener">Browse SEE notes &amp; model sets &#8599;</a>
+        </div>
+
+        <div class="box clickable" id="cs12Box" onclick="toggleResource('cs12')">
+          <h4>Class 11 - 12 (+2 Science)</h4>
+          <p><span class="pill">Notes</span><span class="pill">Videos</span><span class="pill">NEB Papers</span></p>
+          <p style="margin-top:8px;">Physics, Chemistry, Biology, Mathematics, Computer Science with NEB board exam question banks.</p>
+          <div class="res-detail" id="cs12Detail">
+            <ul>
+              <li>Physics - Optics unit notes (PDF): <a href="https://www.kullabs.com/classes/subjects/units/notes/optics" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open notes &#8599;</a></li>
+              <li>Chemistry - Organic Chemistry video lecture series: <a href="https://www.youtube.com/results?search_query=NEB+class+12+chemistry+organic+chemistry" target="_blank" rel="noopener" onclick="event.stopPropagation()">Watch on YouTube &#8599;</a></li>
+              <li>Mathematics - NEB model question sets: <a href="https://neb.gov.np" target="_blank" rel="noopener" onclick="event.stopPropagation()">NEB official site &#8599;</a></li>
+              <li>Computer Science - curriculum &amp; syllabus reference: <a href="https://moecdc.gov.np" target="_blank" rel="noopener" onclick="event.stopPropagation()">Curriculum Development Centre &#8599;</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="box">
+          <h4>Class 11 - 12 (Management)</h4>
+          <p><span class="pill">Notes</span><span class="pill">Videos</span></p>
+          <p style="margin-top:8px;">Accountancy, Economics, Business Studies, English with solved numericals.</p>
+          <a class="ext-link" href="https://www.kullabs.com/classes/subjects/units/notes" target="_blank" rel="noopener">Browse Management notes &#8599;</a>
+        </div>
+
+        <div class="box">
+          <h4>CTEVT Diploma</h4>
+          <p><span class="pill">Notes</span><span class="pill">Entrance Prep</span></p>
+          <p style="margin-top:8px;">Engineering and health science diploma entrance preparation and syllabus notes.</p>
+          <a class="ext-link" href="https://ctevt.org.np" target="_blank" rel="noopener">Visit CTEVT website &#8599;</a>
+        </div>
+
+        <div class="box">
+          <h4>Bachelor - BSc CSIT / BIT / BCA</h4>
+          <p><span class="pill">Notes</span><span class="pill">Lab Reports</span><span class="pill">Past Papers</span></p>
+          <p style="margin-top:8px;">Semester-wise notes, programming lab solutions and TU/PU past question collections.</p>
+          <a class="ext-link" href="https://tu.edu.np" target="_blank" rel="noopener">Tribhuvan University site &#8599;</a>
+        </div>
+
+        <div class="box">
+          <h4>Bachelor - BBS / BBA</h4>
+          <p><span class="pill">Notes</span><span class="pill">Case Studies</span></p>
+          <p style="margin-top:8px;">Management notes, project work samples and viva preparation guides.</p>
+          <a class="ext-link" href="https://tu.edu.np" target="_blank" rel="noopener">Tribhuvan University site &#8599;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container">
+      <h3>Recently Added Resources</h3>
+      <table class="res">
+        <tr><th>Resource</th><th>Level</th><th>Type</th><th>Uploaded By</th></tr>
+        <tr><td>Unit-wise Physics Notes - Optics</td><td>Class 12</td><td>PDF Notes</td><td>Verified Teacher</td></tr>
+        <tr><td>C Programming Lab Solutions</td><td>BSc CSIT Sem 1</td><td>Lab Report</td><td>Senior Student</td></tr>
+        <tr><td>SEE Compulsory Maths Model Set 2082</td><td>Class 10</td><td>Past Paper</td><td>Admin</td></tr>
+        <tr><td>Microeconomics Numericals</td><td>+2 Management</td><td>Video Lecture</td><td>Verified Teacher</td></tr>
+      </table>
+    </div>
+  </section>
+</div>
+
+<!-- SKILLS -->
+<div id="skills" class="page section-hidden">
+  <section>
+    <div class="container">
+      <h3>Skill-Based Learning</h3>
+      <p style="margin-bottom:10px;font-size:14px;color:#555;">Practical skills employers look for - beyond the school syllabus. Each card links to a free starting point.</p>
+      <div class="grid">
+        <div class="box"><h4>Programming &amp; Web Development</h4><p>Python, JavaScript, HTML/CSS, basic app development with hands-on projects.</p><a class="ext-link" href="https://www.freecodecamp.org" target="_blank" rel="noopener">Start on freeCodeCamp &#8599;</a></div>
+        <div class="box"><h4>Artificial Intelligence &amp; Data</h4><p>Introduction to AI, machine learning basics, data analysis using real datasets.</p><a class="ext-link" href="https://www.kaggle.com/learn" target="_blank" rel="noopener">Start on Kaggle Learn &#8599;</a></div>
+        <div class="box"><h4>Graphic &amp; UI Design</h4><p>Canva, Figma basics, poster design, logo design and portfolio building.</p><a class="ext-link" href="https://www.figma.com/resources/learn-design/" target="_blank" rel="noopener">Figma design basics &#8599;</a></div>
+        <div class="box"><h4>Digital Marketing</h4><p>Social media marketing, SEO basics, content creation for small businesses.</p><a class="ext-link" href="https://skillshop.withgoogle.com" target="_blank" rel="noopener">Google Skillshop &#8599;</a></div>
+        <div class="box"><h4>Communication &amp; Soft Skills</h4><p>English speaking, interview preparation, resume writing, presentation skills.</p><a class="ext-link" href="https://www.coursera.org/courses?query=communication%20skills" target="_blank" rel="noopener">Find courses on Coursera &#8599;</a></div>
+        <div class="box"><h4>Entrepreneurship Basics</h4><p>Business plan writing, budgeting, and how to start a small local business.</p><a class="ext-link" href="https://www.score.org/resources" target="_blank" rel="noopener">SCORE business guides &#8599;</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- OPPORTUNITIES -->
+<div id="opportunities" class="page section-hidden">
+  <section>
+    <div class="container">
+      <h3>Scholarships, Olympiads &amp; Opportunities</h3>
+      <table class="res">
+        <tr><th>Title</th><th>Type</th><th>Eligibility</th><th>Deadline</th><th>More Info</th></tr>
+        <tr><td>Prime Minister Educational Reform Scholarship</td><td>Scholarship</td><td>Class 11-12, financially disadvantaged students</td><td>Asar 2083</td><td><a href="https://moe.gov.np" target="_blank" rel="noopener">moe.gov.np &#8599;</a></td></tr>
+        <tr><td>National Science Olympiad 2083</td><td>Olympiad</td><td>Class 9-12 Science students</td><td>Mangsir 2082</td><td><a href="https://moecdc.gov.np" target="_blank" rel="noopener">moecdc.gov.np &#8599;</a></td></tr>
+        <tr><td>Nepal Student Hackathon</td><td>Hackathon</td><td>Bachelor's level students (teams of 2-4)</td><td>Open registration</td><td><a href="https://devnepal.org" target="_blank" rel="noopener">devnepal.org &#8599;</a></td></tr>
+        <tr><td>Rural Talent Internship Program</td><td>Internship</td><td>Students from outside Kathmandu Valley</td><td>Rolling</td><td><a href="https://www.aayojan.gov.np" target="_blank" rel="noopener">aayojan.gov.np &#8599;</a></td></tr>
+        <tr><td>Provincial Merit Scholarship</td><td>Scholarship</td><td>Top scorers in SEE from public schools</td><td>Shrawan 2083</td><td><a href="https://moe.gov.np" target="_blank" rel="noopener">moe.gov.np &#8599;</a></td></tr>
+      </table>
+      <p style="margin-top:14px;font-size:13px;color:#666;">New opportunities are added every week. Set your preferences in My Dashboard to get notified about scholarships and competitions matching your level.</p>
+    </div>
+  </section>
+</div>
+
+<!-- STUDY ABROAD -->
+<div id="abroad" class="page section-hidden">
+  <section>
+    <div class="container">
+      <h3>Study Abroad &amp; International Scholarships</h3>
+      <p style="margin-bottom:10px;font-size:14px;color:#555;">Fully and partially funded scholarship programs offered by universities and governments abroad. Click a link to visit the official program page.</p>
+      <table class="res">
+        <tr><th>Scholarship / Program</th><th>Country</th><th>Level</th><th>Coverage</th><th>Official Link</th></tr>
+        <tr><td>Erasmus Mundus Joint Master Degrees</td><td>European Union</td><td>Master's</td><td>Full tuition + stipend</td><td><a href="https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en" target="_blank" rel="noopener">eacea.ec.europa.eu &#8599;</a></td></tr>
+        <tr><td>Chevening Scholarships</td><td>United Kingdom</td><td>Master's</td><td>Full tuition + living costs</td><td><a href="https://www.chevening.org" target="_blank" rel="noopener">chevening.org &#8599;</a></td></tr>
+        <tr><td>Fulbright Foreign Student Program</td><td>United States</td><td>Master's / PhD</td><td>Full funding</td><td><a href="https://foreign.fulbrightonline.org" target="_blank" rel="noopener">fulbrightonline.org &#8599;</a></td></tr>
+        <tr><td>DAAD Scholarships</td><td>Germany</td><td>Bachelor's / Master's / PhD</td><td>Tuition-free + stipend</td><td><a href="https://www.daad.de/en" target="_blank" rel="noopener">daad.de &#8599;</a></td></tr>
+        <tr><td>Australia Awards Scholarships</td><td>Australia</td><td>Master's / PhD</td><td>Full tuition + living allowance</td><td><a href="https://www.dfat.gov.au/people-to-people/australia-awards" target="_blank" rel="noopener">dfat.gov.au &#8599;</a></td></tr>
+        <tr><td>MEXT Scholarship</td><td>Japan</td><td>Bachelor's / Master's / PhD</td><td>Tuition-free + monthly stipend</td><td><a href="https://www.studyinjapan.go.jp" target="_blank" rel="noopener">studyinjapan.go.jp &#8599;</a></td></tr>
+        <tr><td>Study in Korea / KGSP</td><td>South Korea</td><td>Bachelor's / Master's / PhD</td><td>Full tuition + stipend</td><td><a href="https://www.studyinkorea.go.kr" target="_blank" rel="noopener">studyinkorea.go.kr &#8599;</a></td></tr>
+        <tr><td>Chinese Government Scholarship (CSC)</td><td>China</td><td>Bachelor's / Master's / PhD</td><td>Tuition + accommodation + stipend</td><td><a href="https://www.campuschina.org" target="_blank" rel="noopener">campuschina.org &#8599;</a></td></tr>
+        <tr><td>Education New Zealand Scholarships</td><td>New Zealand</td><td>Bachelor's / Master's</td><td>Varies by program</td><td><a href="https://www.enz.govt.nz" target="_blank" rel="noopener">enz.govt.nz &#8599;</a></td></tr>
+        <tr><td>Canada-Nepal University Partnerships</td><td>Canada</td><td>Bachelor's / Master's</td><td>Varies by university</td><td><a href="https://www.educanada.ca" target="_blank" rel="noopener">educanada.ca &#8599;</a></td></tr>
+      </table>
+
+      <h3 style="margin-top:24px;">Things to Prepare Before Applying</h3>
+      <div class="grid">
+        <div class="box"><h4>English Proficiency</h4><p>IELTS / TOEFL / PTE scores are usually required for English-taught programs.</p><a class="ext-link" href="https://www.ielts.org" target="_blank" rel="noopener">IELTS official site &#8599;</a></div>
+        <div class="box"><h4>Standardized Tests</h4><p>SAT for US undergraduate programs, GRE/GMAT for many graduate programs.</p><a class="ext-link" href="https://www.ets.org" target="_blank" rel="noopener">ETS test info &#8599;</a></div>
+        <div class="box"><h4>Statement of Purpose &amp; LORs</h4><p>Most scholarships require an SOP and 2-3 letters of recommendation from teachers or employers.</p></div>
+        <div class="box"><h4>Education Counselling in Nepal</h4><p>Verify counselling agencies and visa requirements through the official education ministry.</p><a class="ext-link" href="https://moe.gov.np" target="_blank" rel="noopener">moe.gov.np &#8599;</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- COLLEGE FINDER -->
+<div id="college" class="page section-hidden">
+  <section>
+    <div class="container">
+      <h3>College Recommendation Finder</h3>
+      <p style="margin-bottom:14px;font-size:14px;color:#555;">Tell us your stream and budget preference, and we'll suggest matching colleges in Nepal and abroad.</p>
+
+      <div class="form-box">
+        <label>Stream / Field</label>
+        <select id="c_field">
+          <option value="ai">Computer Science / IT</option>
+          <option value="health">Medicine / Health Sciences</option>
+          <option value="business">Business / Management</option>
+          <option value="engineering">Engineering</option>
+        </select>
+
+        <label>Budget Preference</label>
+        <select id="c_budget">
+          <option value="np">Study in Nepal (lower cost)</option>
+          <option value="abroad">Open to studying abroad (scholarship-supported)</option>
+        </select>
+
+        <button onclick="findColleges()">Find Colleges</button>
+      </div>
+
+      <div class="result-box" id="collegeResult"></div>
+    </div>
+  </section>
+</div>
+
+
+<!-- PROJECTS -->
+<div id="projects" class="page section-hidden">
+  <section>
+    <div class="container">
+      <h3>Project Marketplace</h3>
+      <p style="margin-bottom:10px;font-size:14px;color:#555;">Find teammates, contribute to projects, and build a portfolio.</p>
+      <div class="grid">
+        <div class="box" style="border:1px solid #0b3d91;">
+          <h4>EduBridge Nepal Platform (This Project)</h4>
+          <p>Help build EduBridge Nepal itself - the platform you're using right now. We need contributors to expand the Learning Hub content, connect real scholarship data, and improve the AI Study Assistant.</p>
+          <p class="meta">Posted by: EduBridge Nepal Team | Looking for: Web developers, content writers, designers</p>
+          <a class="ext-link" href="https://github.com" target="_blank" rel="noopener">View project repo &#8599;</a>
+        </div>
+        <div class="box">
+          <h4>Robotics Project - Line Follower Robot</h4>
+          <p>Need 2 students with basic Arduino knowledge. Final goal: present at school science fair.</p>
+          <p class="meta">Posted by: Student, Kathmandu | Looking for: 2 members</p>
+        </div>
+        <div class="box">
+          <h4>School Management Web App</h4>
+          <p>Building a simple web app for attendance and result management. Need 1 frontend and 1 backend developer.</p>
+          <p class="meta">Posted by: BSc CSIT student, Pokhara | Looking for: 2 members</p>
+        </div>
+        <div class="box">
+          <h4>Local Business Digital Marketing Campaign</h4>
+          <p>Help a local handicraft business create social media content as a real-world marketing project.</p>
+          <p class="meta">Posted by: BBA student, Chitwan | Looking for: 1 designer</p>
+        </div>
+        <div class="box">
+          <h4>Climate Awareness Mobile Survey</h4>
+          <p>Data collection and analysis project on plastic usage awareness in local communities.</p>
+          <p class="meta">Posted by: +2 Science student, Dhading | Looking for: 3 volunteers</p>
+        </div>
+      </div>
+      <div class="form-box" style="margin-top:20px;">
+        <h4 style="color:#0b3d91;margin-bottom:8px;">Post a New Project</h4>
+        <label>Project Title</label>
+        <input type="text" placeholder="e.g. Mobile App for Farmers">
+        <label>Description</label>
+        <textarea rows="3" placeholder="Briefly describe your project and what help you need"></textarea>
+        <label>Members Needed</label>
+        <input type="number" min="1" placeholder="e.g. 2">
+        <button>Post Project</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- AI ASSISTANT -->
+<div id="assistant" class="page section-hidden">
+  <section>
+    <div class="container">
+      <h3>AI Study Assistant</h3>
+      <p style="margin-bottom:10px;font-size:14px;color:#555;">Ask a question, request a quiz, or ask for a study plan. (Demo assistant with sample responses.)</p>
+      <div class="chat-box">
+        <div class="chat-log" id="chatLog">
+          <div class="bot"><span>Hello! I can explain concepts, generate short quizzes, or build a study plan. Try asking: "Explain photosynthesis" or "Make a quiz on Newton's laws" or "Make a study plan for SEE".</span></div>
+        </div>
+        <div class="chat-input">
+          <input type="text" id="chatInput" placeholder="Type your question...">
+          <button onclick="sendChat()">Send</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- PREMIUM -->
+<div id="premium" class="page section-hidden">
+  <section>
+    <div class="container">
+      <h3>Premium Features <span class="badge-premium">PRO</span></h3>
+      <p style="margin-bottom:14px;font-size:14px;color:#555;">Upgrade for full access to AI tools, complete test paper libraries and timed mock tests. One sample mock test below is unlocked for everyone to try.</p>
+      <div class="grid">
+        <div class="box premium"><h4>AI Tutor Pro <span class="badge-premium">PRO</span></h4><p>Unlimited AI explanations, step-by-step solutions for any subject, and personalised doubt-solving available 24/7.</p></div>
+        <div class="box premium"><h4>Full Test Paper Library <span class="badge-premium">PRO</span></h4><p>Complete NEB, SEE, IOE and CTEVT past paper collections (last 10 years) with answer keys, downloadable as PDF.</p></div>
+        <div class="box premium"><h4>Unlimited Mock Tests <span class="badge-premium">PRO</span></h4><p>Full-length timed mock exams with instant scoring, rank comparison and weak-topic analysis.</p></div>
+        <div class="box premium"><h4>Advanced College &amp; Career Matching <span class="badge-premium">PRO</span></h4><p>Detailed college shortlist with admission chances, fee comparison, and scholarship eligibility checks.</p></div>
+        <div class="box premium"><h4>Ad-Free Experience <span class="badge-premium">PRO</span></h4><p>Remove all banner advertisements across the platform.</p></div>
+        <div class="box premium"><h4>Priority Mentor Support <span class="badge-premium">PRO</span></h4><p>Get faster responses from verified teachers and mentors on the Forum.</p></div>
+      </div>
+      <button class="upgrade-btn" style="margin-top:18px;">Upgrade to Premium</button>
+
+      <h3 style="margin-top:30px;">Free Sample Mock Test - SEE Science (3 Questions)</h3>
+      <div class="form-box" style="max-width:700px;">
+        <div class="mock-q">
+          <p class="qtext">1. What is the SI unit of force?</p>
+          <label><input type="radio" name="mq1" value="wrong"> Joule</label>
+          <label><input type="radio" name="mq1" value="correct"> Newton</label>
+          <label><input type="radio" name="mq1" value="wrong"> Watt</label>
+        </div>
+        <div class="mock-q">
+          <p class="qtext">2. Which organelle is known as the powerhouse of the cell?</p>
+          <label><input type="radio" name="mq2" value="wrong"> Nucleus</label>
+          <label><input type="radio" name="mq2" value="correct"> Mitochondria</label>
+          <label><input type="radio" name="mq2" value="wrong"> Ribosome</label>
+        </div>
+        <div class="mock-q">
+          <p class="qtext">3. What is the chemical formula of common salt?</p>
+          <label><input type="radio" name="mq3" value="correct"> NaCl</label>
+          <label><input type="radio" name="mq3" value="wrong"> CaCO3</label>
+          <label><input type="radio" name="mq3" value="wrong"> NaOH</label>
+        </div>
+        <button onclick="submitMockTest()">Submit Test</button>
+        <p id="mockResult"></p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- LOGIN -->
+<div id="login" class="page section-hidden">
+  <section>
+    <div class="container">
+      <h3>Login to EduBridge Nepal</h3>
+      <div class="form-box">
+        <div class="login-tabs">
+          <div class="login-tab active" id="studentTab" onclick="switchLogin('student')">Student Login</div>
+          <div class="login-tab" id="teacherTab" onclick="switchLogin('teacher')">Teacher Login</div>
+        </div>
+
+        <div class="login-form active" id="studentForm">
+          <label>School / College Roll Number or Email</label>
+          <input type="text" placeholder="e.g. 12345 or you@example.com">
+          <label>Password</label>
+          <input type="password" placeholder="Enter your password">
+          <label>Class / Level</label>
+          <select>
+            <option>Class 9-10</option>
+            <option>Class 11-12 (+2)</option>
+            <option>Bachelor's Level</option>
+          </select>
+          <button onclick="loginAs('student')">Login as Student</button>
+          <p style="font-size:12px;color:#666;margin-top:10px;">New here? <a href="#" style="color:#0b3d91;font-weight:bold;">Create a student account</a></p>
+        </div>
+
+        <div class="login-form" id="teacherForm">
+          <label>Teacher ID or Email</label>
+          <input type="text" placeholder="e.g. teacher@school.edu.np">
+          <label>Password</label>
+          <input type="password" placeholder="Enter your password">
+          <label>School / Institution</label>
+          <input type="text" placeholder="e.g. Janajyoti Secondary School">
+          <button onclick="loginAs('teacher')">Login as Teacher</button>
+          <p style="font-size:12px;color:#666;margin-top:10px;">Want to become a verified teacher? <a href="#" style="color:#0b3d91;font-weight:bold;">Apply here</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<div id="dashboard" class="page section-hidden">
+  <section>
+    <div class="container">
+      <h3>My Dashboard</h3>
+      <div class="grid" style="margin-bottom:20px;">
+        <div class="stat"><div class="num">14</div><div class="label">Lessons Completed</div></div>
+        <div class="stat"><div class="num">3</div><div class="label">Skills In Progress</div></div>
+        <div class="stat"><div class="num">2</div><div class="label">Projects Joined</div></div>
+        <div class="stat"><div class="num">5</div><div class="label">Opportunities Saved</div></div>
+      </div>
+
+      <div class="box" style="margin-bottom:14px;">
+        <h4>Goal: Become a Software Developer</h4>
+        <p style="font-size:13px;margin:6px 0;">Programming Fundamentals - 80%</p>
+        <div class="bar"><div class="bar-fill" style="width:80%;"></div></div>
+        <p style="font-size:13px;margin:10px 0 6px;">Web Development - 45%</p>
+        <div class="bar"><div class="bar-fill" style="width:45%;"></div></div>
+        <p style="font-size:13px;margin:10px 0 6px;">DSA Basics - 20%</p>
+        <div class="bar"><div class="bar-fill" style="width:20%;"></div></div>
+      </div>
+
+      <div class="box">
+        <h4>Recommended For You</h4>
+        <p style="font-size:13px;">- Introduction to JavaScript (Skill Courses)</p>
+        <p style="font-size:13px;">- Nepal Student Hackathon (Opportunities)</p>
+        <p style="font-size:13px;">- School Management Web App (Project Marketplace)</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- TEACHER DASHBOARD -->
+<div id="teacherDashboard" class="page section-hidden">
+  <section>
+    <div class="container">
+      <h3>Teacher Dashboard</h3>
+      <p style="margin-bottom:14px;font-size:14px;color:#555;">Updates relevant to teachers - syllabus changes, NEB circulars and college/school vacancy announcements.</p>
+
+      <h3 style="margin-top:0;">Syllabus Updates</h3>
+      <table class="res">
+        <tr><th>Subject</th><th>Level</th><th>Update</th><th>Reference</th></tr>
+        <tr><td>Computer Science</td><td>Class 11-12</td><td>Revised practical syllabus for 2083 batch</td><td><a href="https://moecdc.gov.np" target="_blank" rel="noopener">moecdc.gov.np &#8599;</a></td></tr>
+        <tr><td>Science (Compulsory)</td><td>Class 9-10</td><td>Updated lab activity guidelines added</td><td><a href="https://moecdc.gov.np" target="_blank" rel="noopener">moecdc.gov.np &#8599;</a></td></tr>
+        <tr><td>English</td><td>Class 11-12</td><td>New reading texts added to curriculum</td><td><a href="https://moecdc.gov.np" target="_blank" rel="noopener">moecdc.gov.np &#8599;</a></td></tr>
+      </table>
+
+      <h3 style="margin-top:24px;">College / School Vacancy Announcements</h3>
+      <table class="res">
+        <tr><th>Position</th><th>Institution</th><th>Location</th><th>Deadline</th></tr>
+        <tr><td>Physics Teacher (+2 Level)</td><td>Janajyoti Secondary School</td><td>Surkhet</td><td>Asar 2083</td></tr>
+        <tr><td>Computer Science Lecturer</td><td>Texas International College</td><td>Kathmandu</td><td>Open</td></tr>
+        <tr><td>Mathematics Teacher</td><td>Shree Saraswati Secondary School</td><td>Dolpa</td><td>Rolling</td></tr>
+      </table>
+
+      <h3 style="margin-top:24px;">NEB &amp; Ministry Announcements for Teachers</h3>
+      <div class="grid">
+        <div class="box"><h4>Grading &amp; Moderation Workshop</h4><p>NEB is conducting a grading and moderation training for Class 12 subject teachers ahead of the exam season.</p><a class="ext-link" href="https://neb.gov.np" target="_blank" rel="noopener">NEB official site &#8599;</a></div>
+        <div class="box"><h4>Exam Duty Assignment Notice</h4><p>Teachers assigned for SEE and NEB exam centre duty should confirm availability through their school administration.</p></div>
+        <div class="box"><h4>Teacher Licensing Renewal</h4><p>Reminder for teachers to renew their teaching licence before the deadline set by the Teacher Service Commission.</p><a class="ext-link" href="https://tsc.gov.np" target="_blank" rel="noopener">tsc.gov.np &#8599;</a></div>
+      </div>
+
+      <div class="form-box" style="margin-top:20px;">
+        <h4 style="color:#0b3d91;margin-bottom:8px;">Post a Vacancy or Notice</h4>
+        <label>Title</label>
+        <input type="text" placeholder="e.g. Mathematics Teacher Vacancy">
+        <label>Details</label>
+        <textarea rows="3" placeholder="School/college, location, deadline and requirements"></textarea>
+        <button>Post Notice</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- FORUM -->
+<div id="forum" class="page section-hidden">
+  <section>
+    <div class="container">
+      <h3>Community Forum</h3>
+      <div class="form-box" style="margin-bottom:16px;">
+        <label>Ask a question or start a discussion</label>
+        <textarea rows="3" placeholder="Type your question..."></textarea>
+        <button>Post</button>
+      </div>
+
+      <div class="post">
+        <h5>Which subject should I choose for +2 if I want to study engineering?</h5>
+        <p class="meta">Posted by Sita, Class 10 - Surkhet | 12 replies</p>
+        <p>I want to become a civil engineer. Should I take Science with Computer Science or without it?</p>
+      </div>
+      <div class="post">
+        <h5>How to prepare for IOE entrance from a rural school?</h5>
+        <p class="meta">Posted by Ramesh, +2 Science - Dolpa | 8 replies</p>
+        <p>We don't have coaching centers here. Are the notes on this site enough for IOE entrance prep?</p>
+      </div>
+      <div class="post">
+        <h5>Looking for teammates for the National Hackathon</h5>
+        <p class="meta">Posted by Anish, BSc CSIT - Kathmandu | 5 replies</p>
+        <p>Need 1 more person who knows React for our hackathon team. DM me if interested.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="container">
+    <div>
+      <h4>EduBridge Nepal</h4>
+      <p>From Learning to Career.<br>A student-centered education platform for Nepal.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#roadmap">Career Roadmap</a></li>
+        <li><a href="#learning">Learning Hub</a></li>
+        <li><a href="#opportunities">Scholarships</a></li>
+        <li><a href="#forum">Forum</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li>info@edubridge.np (demo)</li>
+        <li>Kathmandu, Nepal</li>
+      </ul>
+    </div>
+  </div>
+  <div class="bottom-line">&copy; 2082 EduBridge Nepal - Project Concept | "From Learning to Career"</div>
+</footer>
+
+<script>
+  // Navigation elements
+  const links = document.querySelectorAll('.navlink');
+  const pages = document.querySelectorAll('.page');
+
+  // Modal helpers
+  function showModal(html){
+    document.getElementById('modalBody').innerHTML = html;
+    document.getElementById('modalOverlay').classList.remove('hidden');
+  }
+  function closeModal(){
+    document.getElementById('modalOverlay').classList.add('hidden');
+  }
+
+  // Login state (demo only - resets on page reload)
+  let loggedIn = false;
+  let userType = null; // 'student' or 'teacher'
+  const openAccess = ['home','login']; // pages anyone can view without logging in
+
+  function loginAs(type){
+    loggedIn = true;
+    userType = type;
+
+    if(type === 'teacher'){
+      // Hide student-only nav items and repoint "My Dashboard" to the Teacher Dashboard
+      document.querySelectorAll('.student-only').forEach(li => li.style.display = 'none');
+      const dashLink = document.querySelector('.navlink[data-target="dashboard"]');
+      dashLink.textContent = 'Teacher Dashboard';
+      dashLink.dataset.target = 'teacherDashboard';
+
+      showModal(`<h4>Logged in as Teacher</h4><p>Welcome! Your teacher account (demo) now shows syllabus updates, college/school vacancy announcements and NEB circulars in the Teacher Dashboard. Student-only tools like Career Roadmap and Skill Courses have been hidden from your menu.</p><div class="modal-actions"><button onclick="closeModal(); goToDashboard();">Go to Teacher Dashboard</button></div>`);
+    } else {
+      showModal(`<h4>Logged in successfully</h4><p>Welcome! Your student account (demo) now has full access to Career Roadmap, Learning Hub, Skill Courses, Scholarships, Study Abroad, College Finder, Project Marketplace, Premium, Dashboard and Forum.</p><div class="modal-actions"><button onclick="closeModal()">Continue</button></div>`);
+    }
+  }
+
+  function goToDashboard(){
+    const dashLink = document.querySelector('.navlink[data-target="' + (userType === 'teacher' ? 'teacherDashboard' : 'dashboard') + '"]');
+    links.forEach(l => l.classList.remove('active'));
+    dashLink.classList.add('active');
+    navigateTo(dashLink.dataset.target);
+  }
+
+  function goToLogin(){
+    links.forEach(l => l.classList.remove('active'));
+    document.querySelector('.navlink[data-target="login"]').classList.add('active');
+    navigateTo('login');
+  }
+
+  function navigateTo(target){
+    pages.forEach(p => p.classList.add('section-hidden'));
+    document.getElementById(target).classList.remove('section-hidden');
+    window.scrollTo(0,0);
+
+    // Separate, page-specific notice for Study Abroad - shown every time the page is opened
+    if(target === 'abroad'){
+      setTimeout(() => showModal(`
+        <span class="pill">Study Abroad Notice</span>
+        <h4>Scholarship Deadlines Approaching</h4>
+        <p>Chevening (UK) applications are currently open, and DAAD (Germany) and MEXT (Japan) scholarship cycles open soon. Check the official links on this page and start preparing your documents early.</p>
+        <div class="modal-actions"><button onclick="closeModal()">Got it</button></div>
+      `), 250);
+    }
+  }
+
+  // Navigation - requires login for everything except Home and Login
+  links.forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const target = link.dataset.target;
+
+      if(!loggedIn && !openAccess.includes(target)){
+        showModal(`
+          <h4>Login Required</h4>
+          <p>Please log in or create a free account to access "${link.textContent.trim()}".</p>
+          <div class="modal-actions">
+            <button onclick="closeModal(); goToLogin();">Login / Sign Up</button>
+            <button class="secondary" onclick="closeModal()">Cancel</button>
+          </div>
+        `);
+        return;
+      }
+
+      links.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+      navigateTo(target);
+    });
+  });
+
+  // Show the latest/most important notice as soon as the page loads
+  showModal(`
+    <span class="pill">Latest Notice</span>
+    <h4>NEB Class 12 Routine Published</h4>
+    <p>The NEB Class 12 exam routine for Province 1, 2 and Bagmati has been published (Notice dated 2082-02-28). Visit the Learning Hub for chapter-wise notes and past papers to start your preparation, or check Scholarships &amp; Opportunities for related deadlines.</p>
+    <div class="modal-actions"><button onclick="closeModal()">Got it</button></div>
+  `);
+
+  // Learning Hub - expandable resource card (only the +2 Science card has full sample detail)
+  function toggleResource(id){
+    const detail = document.getElementById(id + 'Detail');
+    const box = document.getElementById(id + 'Box');
+    detail.classList.toggle('show');
+    box.classList.toggle('open');
+  }
+
+  // Login - switch between student and teacher tabs
+  function switchLogin(type){
+    document.getElementById('studentTab').classList.toggle('active', type === 'student');
+    document.getElementById('teacherTab').classList.toggle('active', type === 'teacher');
+    document.getElementById('studentForm').classList.toggle('active', type === 'student');
+    document.getElementById('teacherForm').classList.toggle('active', type === 'teacher');
+  }
+
+  // Premium - sample mock test scoring
+  function submitMockTest(){
+    let score = 0;
+    const total = 3;
+    for(let i=1;i<=total;i++){
+      const sel = document.querySelector(`input[name="mq${i}"]:checked`);
+      if(sel && sel.value === 'correct') score++;
+    }
+    const result = document.getElementById('mockResult');
+    if(document.querySelectorAll('.mock-q input:checked').length < total){
+      result.style.color = '#a33';
+      result.textContent = 'Please answer all questions before submitting.';
+    } else {
+      result.style.color = '#0b3d91';
+      result.textContent = `You scored ${score} / ${total}. Upgrade to Premium for full-length timed mock tests with detailed analysis.`;
+    }
+  }
+
+  // College Finder - recommend Nepal & abroad colleges
+  function findColleges(){
+    const field = document.getElementById('c_field').value;
+    const budget = document.getElementById('c_budget').value;
+
+    const colleges = {
+      ai: {
+        np: [["Institute of Engineering, Pulchowk Campus (TU)","https://pcampus.edu.np"],["Kathmandu University - Dept. of Computer Science","https://ku.edu.np"],["Texas International College (BSc CSIT)","https://www.tic.edu.np"]],
+        abroad: [["National University of Singapore - Computing","https://www.comp.nus.edu.sg"],["University of Melbourne - Computing & IT","https://www.unimelb.edu.au"],["TU Munich - Informatics","https://www.tum.de"]]
+      },
+      health: {
+        np: [["Institute of Medicine, TU Teaching Hospital","https://iom.edu.np"],["BP Koirala Institute of Health Sciences","https://bpkihs.edu"],["Patan Academy of Health Sciences","https://pahs.edu.np"]],
+        abroad: [["University of Melbourne - Medicine","https://www.unimelb.edu.au"],["University of Manchester - Medicine","https://www.manchester.ac.uk"],["Seoul National University - Medicine","https://www.snu.ac.kr/eng"]]
+      },
+      business: {
+        np: [["Kathmandu University School of Management","https://kusom.edu.np"],["Ace Institute of Management (BBA)","https://www.ace.edu.np"],["Shanker Dev Campus (TU - BBS)","https://www.sdc.edu.np"]],
+        abroad: [["National University of Singapore - Business","https://www.nus.edu.sg"],["University of Melbourne - Business & Economics","https://www.unimelb.edu.au"],["University of Toronto - Rotman Commerce","https://www.utoronto.ca"]]
+      },
+      engineering: {
+        np: [["Institute of Engineering, Pulchowk Campus (TU)","https://pcampus.edu.np"],["Kathmandu University - School of Engineering","https://ku.edu.np"],["Nepal Engineering College","https://nec.edu.np"]],
+        abroad: [["TU Munich - Mechanical & Civil Engineering","https://www.tum.de"],["University of Melbourne - Engineering","https://www.unimelb.edu.au"],["Seoul National University - Engineering","https://www.snu.ac.kr/eng"]]
+      }
+    };
+
+    const list = colleges[field][budget];
+    let html = `<h4 style="color:#0b3d91;margin-bottom:8px;">Recommended Colleges (${budget === 'np' ? 'Nepal' : 'Abroad - scholarship-supported'})</h4><ul style="font-size:13px;padding-left:18px;">`;
+    list.forEach(c => {
+      html += `<li style="margin-bottom:6px;"><a href="${c[1]}" target="_blank" rel="noopener" style="color:#0b3d91;font-weight:bold;text-decoration:underline;">${c[0]} &#8599;</a></li>`;
+    });
+    html += '</ul>';
+    if(budget === 'abroad'){
+      html += `<p style="font-size:13px;margin-top:10px;">Tip: Check the <a href="#abroad" onclick="document.querySelector('.navlink[data-target=abroad]').click()" style="color:#0b3d91;font-weight:bold;">Study Abroad</a> page for matching scholarship programs to fund these options.</p>`;
+    }
+    const box = document.getElementById('collegeResult');
+    box.innerHTML = html;
+    box.classList.add('show');
+  }
+
+  // AI Career Roadmap / Future Predictor
+  function generateRoadmap(){
+    const level = document.getElementById('r_level').value;
+    const stream = document.getElementById('r_stream').value;
+    const interest = document.getElementById('r_interest').value;
+
+    const data = {
+      ai: {
+        careers: [["Software Developer",92],["AI / Data Engineer",88],["IT Support / Network Engineer",81]],
+        path: [
+          "Now: Strengthen Mathematics, Computer Science basics, and English.",
+          "+2: Choose Science with Computer Science, or +2 in Information Technology.",
+          "Bachelor's: BSc CSIT, BIT, BCA or BE Computer Engineering.",
+          "Skills to build alongside: Programming (Python/JS), problem solving, version control (Git).",
+          "Outcome: Software Developer, AI/Data roles, freelancing, or further studies abroad."
+        ]
+      },
+      health: {
+        careers: [["Doctor (MBBS)",90],["Staff Nurse",84],["Pharmacist",80]],
+        path: [
+          "Now: Focus on Biology, Chemistry and Physics fundamentals.",
+          "+2: Science stream with Biology is required.",
+          "Bachelor's: MBBS / BSc Nursing / B.Pharm depending on entrance results.",
+          "Skills to build alongside: First aid, communication, time management for entrance prep.",
+          "Outcome: Doctor, Nurse, Pharmacist or further specialization (MD/MS)."
+        ]
+      },
+      business: {
+        careers: [["Chartered Accountant",89],["Bank Officer",83],["Business Analyst",79]],
+        path: [
+          "Now: Strengthen Mathematics/Accountancy basics and English.",
+          "+2: Management stream with Accountancy and Economics.",
+          "Bachelor's: BBA, BBS, or BBM, with CA articleship as an option.",
+          "Skills to build alongside: Excel, financial literacy, communication, basic data analysis.",
+          "Outcome: CA, Bank Officer, Business Analyst, or entrepreneurship."
+        ]
+      },
+      design: {
+        careers: [["Graphic Designer",90],["UI/UX Designer",85],["Animator",78]],
+        path: [
+          "Now: Build a habit of sketching and explore free design tools.",
+          "+2: Any stream is fine; focus on building a design portfolio alongside studies.",
+          "Bachelor's/Diploma: Fine Arts, Multimedia, or BIT with design specialization.",
+          "Skills to build alongside: Canva, Figma, Adobe tools, portfolio websites.",
+          "Outcome: Graphic Designer, UI/UX Designer, Animator, or freelance designer."
+        ]
+      },
+      engineering: {
+        careers: [["Civil Engineer",88],["Mechanical Engineer",83],["Architect",80]],
+        path: [
+          "Now: Strengthen Mathematics and Physics fundamentals.",
+          "+2: Science stream with Mathematics and Physics is required.",
+          "Bachelor's: BE Civil/Mechanical or BArch via IOE entrance.",
+          "Skills to build alongside: AutoCAD basics, technical drawing, site visit exposure.",
+          "Outcome: Civil/Mechanical Engineer, Architect, or government engineering services."
+        ]
+      }
+    };
+
+    const chosen = data[interest];
+    let html = '<h4 style="color:#0b3d91;margin-bottom:6px;">Career Match (based on your interest)</h4>';
+    html += '<table class="match"><tr><th>Career</th><th>Match</th></tr>';
+    chosen.careers.forEach(c => {
+      html += `<tr><td>${c[0]}</td><td>${c[1]}%</td></tr>`;
+    });
+    html += '</table>';
+    html += `<h4 style="color:#0b3d91;margin:14px 0 6px;">Your Roadmap (${level}, ${stream})</h4><ol style="font-size:13px;padding-left:18px;">`;
+    chosen.path.forEach(step => html += `<li style="margin-bottom:4px;">${step}</li>`);
+    html += '</ol>';
+
+    const skillsVal = document.getElementById('r_skills').value.trim();
+    if(skillsVal){
+      html += `<p style="font-size:13px;margin-top:10px;"><strong>Note:</strong> Since you already have skills in "${skillsVal}", you can start exploring Skill-Based Courses related to these areas right away.</p>`;
+    }
+
+    const box = document.getElementById('roadmapResult');
+    box.innerHTML = html;
+    box.classList.add('show');
+  }
+
+  // AI Study Assistant (demo)
+  function sendChat(){
+    const input = document.getElementById('chatInput');
+    const text = input.value.trim();
+    if(!text) return;
+    const log = document.getElementById('chatLog');
+
+    log.innerHTML += `<div class="me"><span>${text}</span></div>`;
+
+    let reply = "I can help with that. Could you tell me your grade level so I can give a more specific answer?";
+    const lower = text.toLowerCase();
+    if(lower.includes('quiz')){
+      reply = "Here is a quick 3-question quiz:<br>1) What is the SI unit of force?<br>2) State Newton's First Law.<br>3) Give one example of inertia in daily life.";
+    } else if(lower.includes('study plan')){
+      reply = "Sample 4-week study plan:<br>Week 1: Revise weak chapters<br>Week 2: Practice past papers<br>Week 3: Take timed mock tests<br>Week 4: Revise mistakes and key formulas.";
+    } else if(lower.includes('photosynthesis')){
+      reply = "Photosynthesis is the process by which green plants use sunlight, water and carbon dioxide to produce glucose (food) and release oxygen, mainly occurring in the chloroplasts of leaf cells.";
+    } else if(lower.includes('newton')){
+      reply = "Newton's First Law: An object stays at rest or in uniform motion unless acted upon by an external force. This is also called the law of inertia.";
+    }
+
+    log.innerHTML += `<div class="bot"><span>${reply}</span></div>`;
+    log.scrollTop = log.scrollHeight;
+    input.value = '';
+  }
+  document.getElementById('chatInput').addEventListener('keypress', e => {
+    if(e.key === 'Enter') sendChat();
+  });
+</script>
+<div class="modal-overlay hidden" id="modalOverlay">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="ad-banner" id="adBanner">
+  <span class="ad-tag">AD</span><span id="adText">Loading advertisement...</span>
+</div>
+
+<script>
+  // Rotating advertisement banner
+  const ads = [
+    { text: "Crack IOE Entrance in 60 days - Join Mero Coaching's online batch.", url: "#" },
+    { text: "Daraz Big Sale: Laptops &amp; tablets for students - up to 25% off.", url: "https://www.daraz.com.np" },
+    { text: "NIC Asia Student Account - zero balance account with free debit card.", url: "#" },
+    { text: "Ncell Student SIM - extra data packs for online learning.", url: "#" },
+    { text: "Apply now: Australia Awards Scholarships 2083 - applications closing soon.", url: "https://www.dfat.gov.au/people-to-people/australia-awards" },
+    { text: "Go Premium on EduBridge Nepal - unlock unlimited mock tests today.", url: "#premium" }
+  ];
+  let adIndex = 0;
+  function showAd(){
+    const ad = ads[adIndex];
+    document.getElementById('adText').innerHTML = ad.url === '#' ? ad.text : `<a href="${ad.url}" target="_blank" rel="noopener">${ad.text}</a>`;
+    adIndex = (adIndex + 1) % ads.length;
+  }
+  showAd();
+  setInterval(showAd, 5000);
+</script>
+
+</body>
+</html>
